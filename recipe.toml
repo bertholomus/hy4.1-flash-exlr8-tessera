@@ -1,0 +1,40 @@
+# title: Hy4.1-Flash bit350
+# hardware: 1x RTX PRO 6000, 96 GB
+# min_tesserax: 0.8.26
+# tested: 2026-12-27 with tesserax main 8538ed292. 5-minute soak (4 sessions) finished 413 requests with no errors and at least 4.79 GiB of GPU memory free. RealMark 2,950.6 (A-), BusinessMark 98.70% (19 of 24 solved, 0 API errors).
+name = "hy4.1-flash"
+
+[config."generation_config.json"]
+min_p = 0.0
+temperature = 0.7
+top_k = 20
+top_p = 0.95
+
+[lower]
+compute = "bf16"
+shape = [
+    ["picked_trellis_decode:max_rows", 64],
+    ["picked_trellis_decode:max_rows_per_expert", 3],
+    ["kv:ring_chunk", 4096],
+    ["spec:suffix_min", 3],
+    ["spec:suffix_max", 128],
+    ["spec:skip_max", 8],
+]
+
+[serve]
+kv_cache_tokens = 3145728
+kv_dtype = "int4"
+manifest = "bit350"
+max_batch_rows = 4096
+max_model_len = 1048576
+mtp = 7
+reuse_prefix = true
+sampling_defaults = "model"
+served_model_name = "hy4.1-flash"
+slots = 8
+spec_adaptive = true
+task = "generate"
+weight_dtype = "mxfp8"
+
+[weights]
+hf = "kindlingai/hy4.1-flash-exlr8@f4ff97a79f6b06836e47e764fc57e565c5f674bd"
