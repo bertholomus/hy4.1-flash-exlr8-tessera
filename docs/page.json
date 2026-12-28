@@ -1,0 +1,70 @@
+{
+ "name": "Hy4.1-Flash",
+ "sub": "Tencent's 220B mixture of experts, 12B active. Vision, 1M context, built-in DFly v2.1 drafting.",
+ "weights": [
+  {
+   "title": "EXLR8 k4p5",
+   "on": "1x DGX Spark"
+  },
+  {
+   "title": "EXLR8 bit350",
+   "on": "1x RTX PRO 6000"
+  }
+ ],
+ "businessmark": [
+  {
+   "title": "EXLR8 bit350",
+   "on": "1x RTX PRO 6000",
+   "run": {
+    "solved": 19,
+    "tasks": 24,
+    "core_solved": 0,
+    "core_tasks": 0,
+    "packs_solved": 19,
+    "packs_tasks": 24,
+    "pass_rate_pct": 94.44,
+    "passed_runs": 68,
+    "total_runs": 72,
+    "unsafe_runs": 0,
+    "quality_pct": 98.7,
+    "speed": 33.6,
+    "domains": {
+     "appointment_setting": 96.26,
+     "accounting": 98.3,
+     "network_security": 99.31,
+     "agency_ops": 100.0,
+     "local_seo": 99.17,
+     "web_delivery": 99.17
+    },
+    "engine": {
+     "version": "0.8.26-dev"
+    },
+    "verified": {
+     "date": "2026-12-27"
+    }
+   }
+  }
+ ],
+ "businessmark_note": "Run on 1x RTX PRO 6000 with INT4 KV and high reasoning effort (0 API errors, 0% hard-fail across 72 runs and 8,908 tool calls). On 1x DGX Spark k4p5, BusinessMark Light scored 98.55% (6 of 6 passed, 0 errors).",
+ "realmark": [
+  {
+   "title": "EXLR8 bit350",
+   "hardware": "1x RTX PRO 6000",
+   "score": 2950.6,
+   "grade": "A-",
+   "how": "Our run on 2026-12-27 with tesserax main 8538ed292 (16/16 x 3, 0 errors, no_think)."
+  },
+  {
+   "title": "EXLR8 k4p5",
+   "hardware": "1x DGX Spark",
+   "score": 1296.7,
+   "grade": "A-",
+   "how": "Our run on 2026-12-27 with tesserax main e13fca0a2 (16/16 x 3, 0 errors, no_think)."
+  }
+ ],
+ "weights_text": [
+  "| Weights | Used on | Loaded weights | KL (BF16 KV) | KL (INT4 KV) | Same next word (INT4 KV) |\n|---|---|---|---|---|---|\n| **EXLR8 k4p5** | 1x DGX Spark | 88.3 GiB | 0.1656 | 0.2595 | 86.68% |\n| **EXLR8 bit350** | 1x RTX PRO 6000 | 71.0 GiB | 0.2200 | 0.2990 | 85.24% |",
+  "Measured on Tessera (64 x 2,048 tokens) against the BF16 model. INT4 KV beats FP8 KV by 0.18 to 0.20 nats on both weight sets. [QuantMark](https://github.com/kindlingai/quantmark) has not scored this model yet.",
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. k4p5 means 4.5 bits per expert weight, and bit350 averages 3.5 bits across experts."
+ ]
+}
