@@ -1,6 +1,7 @@
 # Hy4.1-Flash recipes for Tessera
 
 <!-- banner:start -->
+![Hy4.1-Flash recipes for Tessera](docs/banner.svg)
 <!-- banner:end -->
 
 Tested settings for running Hy4.1-Flash with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
@@ -10,6 +11,12 @@ Tested settings for running Hy4.1-Flash with [Tessera](https://github.com/kindli
 ## Measured speed
 
 <!-- speeds:start -->
+| Hardware | Recipe | 1<br>session | 8<br>sessions | Prefill,<br>32K | Context | KV tokens |
+|---|---|---|---|---|---|---|
+| 1x&nbsp;DGX&nbsp;Spark | [k4p5](#1x-dgx-spark-hy41-flash-k4p5) | **53.1** | **91.2** | **1,586** | 1M | 2,621,440&nbsp;int4 |
+| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [bit350](#1x-rtx-pro-6000-96-gb-hy41-flash-bit350) | **259.7** | **435.7** | **5,624** | 1M | 3,145,728&nbsp;int4 |
+
+Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe
@@ -23,6 +30,29 @@ npm install -g @kindlingai/tessera@0.8.26
 Then copy the command for your hardware. The first start downloads the weights. Keep them on a local NVMe disk, because Hy4.1-Flash reads its 84 GB lookup tables while it answers.
 
 <!-- recipes:start -->
+### 1x DGX Spark: Hy4.1-Flash k4p5
+
+[![Hy4.1-Flash k4p5 on 1x DGX Spark: 53.1 tok/s for one session, 91.2 tok/s in total for 8 sessions, 1,586 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/hy4.1-flash-exlr8-tessera#ea1f08faf2f4311780eaa5ab8c5c5d206d97c347 serve
+```
+
+Tested: 2026-12-27 with tesserax main e13fca0a2. 5-minute soak (2 sessions) finished 44 requests with no errors, zero swap growth, and at least 3.26 GiB free. RealMark 1,296.7 (A-), BusinessMark Light 98.55% (6 of 6, 0 errors).
+
+**[Recipe and full results](dgx-spark-1x/)**
+
+### 1x RTX PRO 6000, 96 GB: Hy4.1-Flash bit350
+
+[![Hy4.1-Flash bit350 on 1x RTX PRO 6000, 96 GB: 259.7 tok/s for one session, 435.7 tok/s in total for 8 sessions, 5,624 tok/s prefill, 1M tokens of context](docs/cards/rtx-pro-6000-1x.svg)](rtx-pro-6000-1x/)
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/hy4.1-flash-exlr8-tessera#93ea3adff50e7e12936b5b88061361f9d524eee0 serve
+```
+
+Tested: 2026-12-27 with tesserax main 8538ed292. 5-minute soak (4 sessions) finished 413 requests with no errors and at least 4.79 GiB of GPU memory free. RealMark 2,950.6 (A-), BusinessMark 98.70% (19 of 24 solved, 0 API errors).
+
+**[Recipe and full results](rtx-pro-6000-1x/)**
 <!-- recipes:end -->
 
 ## Connect your app
@@ -36,9 +66,32 @@ curl http://localhost:8000/v1/chat/completions \
 ```
 
 <!-- quality:start -->
+## Answer quality
+
+### BusinessMark
+
+[![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
+
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. Run on 1x RTX PRO 6000 with INT4 KV and high reasoning effort (0 API errors, 0% hard-fail across 72 runs and 8,908 tool calls). On 1x DGX Spark k4p5, BusinessMark Light scored 98.55% (6 of 6 passed, 0 errors).
+
+### RealMark
+
+![RealMark results](docs/realmark.svg)
+
+[RealMark](https://github.com/kindlingai/realmark) times the short back-and-forth steps an agent makes on a long history, with 1, 2 and 4 sessions.
 <!-- quality:end -->
 
 <!-- weights:start -->
+## The weights
+
+| Weights | Used on | Loaded weights | KL (BF16 KV) | KL (INT4 KV) | Same next word (INT4 KV) |
+|---|---|---|---|---|---|
+| **EXLR8 k4p5** | 1x DGX Spark | 88.3 GiB | 0.1656 | 0.2595 | 86.68% |
+| **EXLR8 bit350** | 1x RTX PRO 6000 | 71.0 GiB | 0.2200 | 0.2990 | 85.24% |
+
+Measured on Tessera (64 x 2,048 tokens) against the BF16 model. INT4 KV beats FP8 KV by 0.18 to 0.20 nats on both weight sets. [QuantMark](https://github.com/kindlingai/quantmark) has not scored this model yet.
+
+**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. k4p5 means 4.5 bits per expert weight, and bit350 averages 3.5 bits across experts.
 <!-- weights:end -->
 
 ## Links
