@@ -35,10 +35,10 @@ Then copy the command for your hardware. The first start downloads the weights. 
 [![Hy4.1-Flash k4 on 1x DGX Spark: 64.1 tok/s for one session, 109.0 tok/s in total for 8 sessions, 1,725 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/hy4.1-flash-exlr8-tessera#c6eea704825b979bef0d0a0872c62bcb79c5e01a serve
+tesserax --recipe git+https://github.com/bertholomus/hy4.1-flash-exlr8-tessera#9aec5cbcf0ec8d2381f12333d0639f4fb673e4a3 serve
 ```
 
-Tested: 2026-12-29 with tesserax main a1aa6e4405. 5-minute soak (2 sessions) finished 52 requests with no errors, zero swap growth, and at least 15.83 GiB free. RealMark 1,476.6 (A), BusinessMark 98.23% (19 of 24 solved, 0 API errors; Spark Light 95.33%, 6 of 6).
+Tested: 2026-12-29 with tesserax main a1aa6e4405. 5-minute soak (2 sessions) finished 52 requests with no errors, zero swap growth, and at least 15.83 GiB free. RealMark 1,476.6 (A), BusinessMark Light 95.33% (6 of 6; full 24x3 k4 on 1x RTX PRO 6000: 98.23%, 19 of 24 solved, 0 API errors).
 
 **[Recipe and full results](dgx-spark-1x/)**
 
@@ -72,7 +72,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
-[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. Full 24x3 BusinessMark runs used INT4 KV and high reasoning effort (0 API errors, 0% hard-fail across 72 runs each). On 1x DGX Spark k4, BusinessMark Light scored 95.33% (6 of 6 passed, 707 tool calls, 0 API errors).
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. Full 24x3 BusinessMark runs used INT4 KV and high reasoning effort (0 API errors, 0% hard-fail across 72 runs each). The EXLR8 k4 24x3 run ran on 1x RTX PRO 6000 (T=0.7, top_k=20, vs the recipe's 0.6 / 40). On 1x DGX Spark, EXLR8 k4 BusinessMark Light scored 95.33% (6 of 6 passed, 707 tool calls, 0 API errors).
 
 ### RealMark
 
