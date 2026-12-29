@@ -21,7 +21,7 @@ Speeds are tok/s. One session writes code. With more sessions, the number is the
 
 ## Run a recipe
 
-These recipes need tesserax 0.8.26 or newer (or a build from `kindlingai/tessera` `main` at commit `0b86c43951e7` or later):
+These recipes need tesserax 0.8.26 or newer (or a build from `kindlingai/tessera` `main` at commit `a1aa6e4405` or later):
 
 ```bash
 npm install -g @kindlingai/tessera@0.8.26
