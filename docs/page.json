@@ -14,7 +14,7 @@
  "businessmark": [
   {
    "title": "EXLR8 k4",
-   "on": "1x DGX Spark",
+   "on": "1x RTX PRO 6000",
    "run": {
     "solved": 19,
     "tasks": 24,
@@ -77,7 +77,7 @@
    }
   }
  ],
- "businessmark_note": "Full 24x3 BusinessMark runs used INT4 KV and high reasoning effort (0 API errors, 0% hard-fail across 72 runs each). On 1x DGX Spark k4, BusinessMark Light scored 95.33% (6 of 6 passed, 707 tool calls, 0 API errors).",
+ "businessmark_note": "Full 24x3 BusinessMark runs used INT4 KV and high reasoning effort (0 API errors, 0% hard-fail across 72 runs each). The EXLR8 k4 24x3 run ran on 1x RTX PRO 6000 (T=0.7, top_k=20, vs the recipe's 0.6 / 40). On 1x DGX Spark, EXLR8 k4 BusinessMark Light scored 95.33% (6 of 6 passed, 707 tool calls, 0 API errors).",
  "realmark": [
   {
    "title": "EXLR8 bit350",

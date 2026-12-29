@@ -37,5 +37,5 @@ Tested on 2026-12-29 with tesserax main a1aa6e4405 and 4,194,304 tokens of INT4 
 - A 5-minute 2-session soak finished 52 of 52 requests at 68.3 tok/s total with zero errors.
 - Across 2,755 memory samples during certification and soak, available memory stayed at least 15.83 GiB with zero swap growth.
 - RealMark scored 1,476.6 (Grade A) across 1, 2, and 4 sessions with 48 of 48 probes passing.
-- Full BusinessMark (24 tasks x 3 runs, high reasoning) on EXLR8 k4 scored 98.23% (19 of 24 solved, 68 of 72 passed, 0% hard-fail, speed 33.1, zero API errors).
+- Full BusinessMark (24 tasks x 3 runs, high reasoning) for EXLR8 k4 ran on 1x RTX PRO 6000 (T=0.7, top_k=20, vs this recipe's 0.6 / 40). It scored 98.23% (19 of 24 solved, 68 of 72 passed, 0% hard-fail, speed 33.1, zero API errors).
 - BusinessMark Light on 1x DGX Spark scored 95.33% (6 of 6 passed, 707 tool calls, zero API errors).
